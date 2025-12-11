@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛒 Carrito de Compras | Tu Rincón Navideño</title>
+    <meta name="description" content="Consulta los productos que has agregado al carrito y procede con la compra.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Tu Rincón Navideño</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="carrito.html">Carrito</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Tu Carrito de Compras</h2>
+
+        <section class="carrito-contenido">
+            <table id="tabla-carrito">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Precio</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="carrito-items">
+                </tbody>
+
+            </table>
+
+            <div id="total">
+                <strong>Total: </strong><span id="total-precio">0.00€</span>
+            </div>
+
+            <button id="vaciar-carrito">Vaciar Carrito</button>
+            <button id="finalizar-compra">Finalizar Compra</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Tu Rincón Navideño. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        function cargarCarrito() {
+            let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+            const carritoItems = document.getElementById('carrito-items');
+            const totalPrecio = document.getElementById('total-precio');
+            carritoItems.innerHTML = '';
+
+            let total = 0;
+
+            carrito.forEach((producto, index) => {
+
+                const fila = document.createElement('tr');
+                fila.innerHTML = `
+                    <td>${producto.nombre}</td>
+                    <td>${producto.precio.toFixed(2)}€</td>
+                    <td><button class="eliminar" data-index="${index}">Eliminar</button></td>
+                `;
+                carritoItems.appendChild(fila);
+
+
+                total += producto.precio;
+            });
+
+            totalPrecio.textContent = total.toFixed(2) + '€';
+        }
+
+
+        document.getElementById('carrito-items').addEventListener('click', function(e) {
+            if (e.target.classList.contains('eliminar')) {
+                const index = e.target.dataset.index;
+                let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+                carrito.splice(index, 1);
+                localStorage.setItem('carrito', JSON.stringify(carrito));
+                cargarCarrito();
+            }
+        });
+
+
+        document.getElementById('vaciar-carrito').addEventListener('click', function() {
+            localStorage.removeItem('carrito');
+            cargarCarrito();
+        });
+
+
+        document.getElementById('finalizar-compra').addEventListener('click', function() {
+            alert('¡Gracias por tu compra! Esta funcionalidad será implementada más adelante.');
+        });
+
+
+        cargarCarrito();
+    </script>
+</body>
+</html>
